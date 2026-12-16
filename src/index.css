@@ -1,0 +1,328 @@
+@import "tailwindcss";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+
+:root {
+  --color-carbon: #191919;
+  --color-graphite: #343230;
+  --color-copper: #C27650;
+  --color-sandstone: #D8C8B8;
+  --color-warm-white: #F1ECE5;
+
+  --font-display: "Barlow Condensed", Impact, "Arial Narrow", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --copper-rule: rgba(194, 118, 80, 0.32);
+  --copper-rule-strong: rgba(194, 118, 80, 0.65);
+  --copper-glow: 0 0 22px rgba(194, 118, 80, 0.34);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-carbon);
+    color: var(--color-warm-white);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-carbon);
+    color: var(--color-warm-white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.015em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-copper);
+    outline-offset: 3px;
+  }
+}
+
+/* Industrial Workshop Surfaces & Metal-Grain Texture */
+.bg-carbon {
+  background-color: var(--color-carbon);
+  color: var(--color-warm-white);
+}
+
+.bg-graphite {
+  background-color: var(--color-graphite);
+  color: var(--color-warm-white);
+}
+
+.bg-warm-white {
+  background-color: var(--color-warm-white);
+  color: var(--color-carbon);
+}
+
+.text-warm-white {
+  color: var(--color-warm-white);
+}
+
+.text-sandstone {
+  color: var(--color-sandstone);
+}
+
+.text-copper {
+  color: var(--color-copper);
+}
+
+.text-carbon {
+  color: var(--color-carbon);
+}
+
+.text-graphite {
+  color: var(--color-graphite);
+}
+
+.metal-grain {
+  background-color: var(--color-carbon);
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(194, 118, 80, 0.07) 0%, transparent 45%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(241, 236, 229, 0.018) 0px,
+      rgba(241, 236, 229, 0.018) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(25, 25, 25, 0.28) 0px,
+      rgba(25, 25, 25, 0.28) 2px,
+      transparent 2px,
+      transparent 5px
+    );
+}
+
+.surface-card {
+  background-color: var(--color-graphite);
+  border: 1px solid rgba(216, 200, 184, 0.14);
+}
+
+.surface-card-copper {
+  background-color: var(--color-graphite);
+  border: 1px solid var(--copper-rule);
+}
+
+.copper-rule {
+  border-color: var(--copper-rule);
+}
+
+.copper-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--color-copper) 0%,
+    rgba(194, 118, 80, 0.28) 45%,
+    rgba(216, 200, 184, 0.08) 100%
+  );
+}
+
+/* Primary & Secondary Industrial Buttons */
+@layer components {
+  .btn-copper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--color-copper);
+    color: var(--color-carbon);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    border: 1px solid var(--color-copper);
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), filter 180ms ease;
+  }
+
+  .btn-copper:hover {
+    box-shadow: var(--copper-glow);
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+  }
+
+  .btn-copper:active {
+    transform: translateY(0);
+  }
+
+  .btn-outline-copper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: transparent;
+    color: var(--color-warm-white);
+    font-weight: 600;
+    border: 1px solid var(--copper-rule-strong);
+    transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn-outline-copper:hover {
+    background-color: rgba(194, 118, 80, 0.14);
+    border-color: var(--color-copper);
+    box-shadow: var(--copper-glow);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: transparent;
+    color: var(--color-carbon);
+    font-weight: 700;
+    border: 1px solid var(--color-carbon);
+    transition: background-color 180ms ease, color 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn-outline-dark:hover {
+    background-color: var(--color-carbon);
+    color: var(--color-warm-white);
+    transform: translateY(-1px);
+  }
+}
+
+/* Header nav link underline */
+.nav-link {
+  position: relative;
+  color: var(--color-sandstone);
+  transition: color 160ms ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background-color: var(--color-copper);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+  color: var(--color-warm-white);
+}
+
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Restrained Hero Entrance & Scroll Reveals */
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: heroEnter 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-enter-delay {
+  animation: heroEnter 560ms 90ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 480ms cubic-bezier(0.16, 1, 0.3, 1), transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Form Input Contrast */
+.workshop-input {
+  width: 100%;
+  background-color: var(--color-carbon);
+  color: var(--color-warm-white);
+  border: 1px solid rgba(216, 200, 184, 0.28);
+  padding: 0.75rem 0.875rem;
+  font-size: 0.9375rem;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.workshop-input::placeholder {
+  color: rgba(216, 200, 184, 0.55);
+}
+
+.workshop-input:focus {
+  outline: none;
+  border-color: var(--color-copper);
+  box-shadow: 0 0 0 2px rgba(194, 118, 80, 0.32);
+}
+
+.workshop-input[aria-invalid="true"] {
+  border-color: var(--color-copper);
+  box-shadow: 0 0 0 2px rgba(194, 118, 80, 0.24);
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-copper);
+  color: var(--color-carbon);
+  font-weight: 700;
+  padding: 0.75rem 1.25rem;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+}
+
+/* Mobile bottom sticky spacing */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 3.75rem;
+  }
+}
+
+/* Respect reduced motion strictly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-enter,
+  .hero-enter-delay,
+  .reveal {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .btn-copper,
+  .btn-outline-copper,
+  .btn-outline-dark,
+  .nav-link::after {
+    transition: none !important;
+    transform: none !important;
+  }
+}

@@ -1,11 +1,13 @@
 // =============================================================================
 // OWNER CONFIGURATION: FORM ENDPOINT
-// Replace "YOUR_FORMSPREE_FORM_ID" with your Formspree form ID configured to
-// deliver submissions to bohannonservice@gmail.com.
-// Example: "https://formspree.io/f/xabcdefg"
+// Using FormSubmit.co (no account needed). Submissions are emailed to
+// alvialaqsa@gmail.com. IMPORTANT: the very first submission after this
+// change will NOT be delivered automatically — FormSubmit sends a one-time
+// "Confirm form installation" email to that address first; click the link in
+// it to activate delivery, then every submission after that goes through.
 // =============================================================================
 export const FORM_CONFIG = {
-  endpoint: 'https://formspree.io/f/YOUR_FORMSPREE_FORM_ID',
+  endpoint: 'https://formsubmit.co/ajax/alvialaqsa@gmail.com',
   companyPhone: '(817) 376-7319',
   companyEmail: 'bohannonservice@gmail.com',
 } as const;
